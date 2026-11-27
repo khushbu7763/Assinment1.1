@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="450.0" prefWidth="500.0"
+      spacing="10.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.assignment64.NoteController">
+
+   <padding>
+      <Insets top="15" bottom="15" left="15" right="15"/>
+   </padding>
+
+   <Label text="My Notebook" style="-fx-font-size: 24px;"/>
+
+   <TextField fx:id="titleField"
+              promptText="Enter note title"/>
+
+   <TextArea fx:id="contentArea"
+             prefHeight="120"
+             wrapText="true"
+             promptText="Write your note here"/>
+
+   <HBox spacing="10">
+      <Button text="Add" onAction="#addNote"/>
+      <Button text="Edit" onAction="#editNote"/>
+      <Button text="Delete" onAction="#deleteNote"/>
+   </HBox>
+
+   <Label text="Saved Notes"/>
+
+   <ListView fx:id="notesList" VBox.vgrow="ALWAYS"/>
+
+</VBox>
