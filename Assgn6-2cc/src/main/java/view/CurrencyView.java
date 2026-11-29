@@ -1,10 +1,14 @@
-package com.example.assgn62cc;
 
+package view;
+
+import controller.CurrencyController;
+import entity.Currency;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+
 import java.util.Locale;
 
 public class CurrencyView {
@@ -33,13 +37,13 @@ public class CurrencyView {
                         + "and click Convert.");
         instructions.setWrapText(true);
 
-        // amount input
+        // Amount input
         Label amountLabel = new Label("Amount to convert");
 
         amountField = new TextField();
         amountField.setPromptText("Enter amount");
 
-        // allow only numeric input
+        // Allow only numeric input
         amountField.setTextFormatter(new TextFormatter<String>(
                 change -> {
                     if (change.getControlNewText()
@@ -50,7 +54,7 @@ public class CurrencyView {
                 }
         ));
 
-        // source currency
+        // Source currency
         Label fromLabel = new Label("From currency");
 
         fromCurrency = new ChoiceBox<>();
@@ -60,7 +64,7 @@ public class CurrencyView {
 
         VBox fromBox = new VBox(5, fromLabel, fromCurrency);
 
-        // target currency
+        // Target currency
         Label toLabel = new Label("To currency");
 
         toCurrency = new ChoiceBox<>();
@@ -70,32 +74,32 @@ public class CurrencyView {
 
         VBox toBox = new VBox(5, toLabel, toCurrency);
 
-        // horizontal layout for currency selection
+        // Horizontal layout for currency selection
         HBox currencyBox = new HBox(15, fromBox, toBox);
 
         HBox.setHgrow(fromBox, Priority.ALWAYS);
         HBox.setHgrow(toBox, Priority.ALWAYS);
 
-        // convert button
+        // Convert button
         Button convertButton = new Button("Convert");
         convertButton.setMaxWidth(Double.MAX_VALUE);
 
-        // result field
+        // Result field
         Label resultLabel = new Label("Converted amount");
 
         resultField = new TextField();
         resultField.setEditable(false);
         resultField.setPromptText("Result");
 
-        // error message
+        // Error message
         errorLabel = new Label();
         errorLabel.getStyleClass().add("error");
         errorLabel.setWrapText(true);
 
-        // button event handling
+        // Button event handling
         convertButton.setOnAction(event -> convertCurrency());
 
-        // main vertical layout
+        // Main vertical layout
         VBox layout = new VBox(12);
 
         layout.setPadding(new Insets(25));
@@ -135,6 +139,17 @@ public class CurrencyView {
 
             resultField.clear();
             errorLabel.setText(e.getMessage());
+
+        } catch (IllegalStateException e) {
+
+            resultField.clear();
+            errorLabel.setText(e.getMessage());
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Database Error");
+            alert.setHeaderText("Database connection failed");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
     }
 }

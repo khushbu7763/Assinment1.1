@@ -1,4 +1,4 @@
-package com.example.assgn62cc;
+package entity;
 
 public class Currency {
 

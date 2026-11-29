@@ -1,4 +1,6 @@
-package com.example.assgn62cc;
+package view;
+
+import entity.Currency;
 
 import java.util.ArrayList;
 import java.util.List;
