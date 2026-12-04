@@ -1,12 +1,11 @@
-
 package controller;
 
 import view.CurrencyModel;
 import entity.Currency;
 import dao.CurrencyDao;
+import jakarta.persistence.PersistenceException;
 
 import java.util.List;
-import java.sql.SQLException;
 
 public class CurrencyController {
 
@@ -17,11 +16,22 @@ public class CurrencyController {
         this.model = model;
         this.currencyDao = new CurrencyDao();
 
+        loadCurrencies();
+    }
+
+    public void loadCurrencies() {
         try {
-            for (Currency currency : currencyDao.getAllCurrencies()) {
+            List<Currency> currencies = currencyDao.getAllCurrencies();
+
+            model.getCurrencies().clear();
+
+            for (Currency currency : currencies) {
                 model.addCurrency(currency);
             }
-        } catch (SQLException e) {
+
+        } catch (PersistenceException e) {
+            e.printStackTrace();
+
             throw new IllegalStateException(
                     "Unable to connect to the database.", e);
         }
@@ -29,6 +39,42 @@ public class CurrencyController {
 
     public List<Currency> getCurrencies() {
         return model.getCurrencies();
+    }
+
+    public void addCurrency(String abbreviation,
+                            String name,
+                            double rate) {
+
+        if (abbreviation == null || abbreviation.isBlank()
+                || name == null || name.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Please fill in all fields.");
+        }
+
+        if (!Double.isFinite(rate) || rate <= 0) {
+            throw new IllegalArgumentException(
+                    "Exchange rate must be a positive number.");
+        }
+
+        Currency currency = new Currency(
+                abbreviation.trim().toUpperCase(java.util.Locale.ROOT),
+                name.trim(),
+                rate
+        );
+
+        try {
+            currencyDao.persist(currency);
+
+        } catch (PersistenceException e) {
+
+            e.printStackTrace();
+
+            throw new IllegalStateException(
+                    "Unable to save currency to the database.", e);
+        }
+
+        loadCurrencies();
     }
 
     public double convert(String input, Currency from, Currency to) {
@@ -73,7 +119,10 @@ public class CurrencyController {
 
             return result;
 
-        } catch (SQLException e) {
+        } catch (PersistenceException e) {
+
+            e.printStackTrace();
+
             throw new IllegalStateException(
                     "Database connection failed. Please check MariaDB.", e);
         }

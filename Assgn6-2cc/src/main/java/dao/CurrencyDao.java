@@ -1,63 +1,57 @@
-
 package dao;
 
-import datasource.MariaDbConnection;
+import datasource.MariaDbJpaConnection;
 import entity.Currency;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
+import jakarta.persistence.EntityManager;
 import java.util.List;
 
 public class CurrencyDao {
 
-    public double getExchangeRate(String abbreviation)
-            throws SQLException {
+    public double getExchangeRate(String abbreviation) {
 
-        Connection conn = MariaDbConnection.getConnection();
+        EntityManager em = MariaDbJpaConnection.getInstance();
 
-        String sql = "SELECT exchange_rate FROM currency WHERE abbreviation = ?";
+        Currency currency = em.find(Currency.class, abbreviation);
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, abbreviation);
-
-            try (ResultSet rs = stmt.executeQuery()) {
-
-                if (rs.next()) {
-                    return rs.getDouble("exchange_rate");
-                }
-            }
+        if (currency == null) {
+            throw new IllegalArgumentException(
+                    "Currency not found: " + abbreviation
+            );
         }
 
-        throw new SQLException("Currency not found: " + abbreviation);
+        return currency.getRate();
     }
 
-    public List<Currency> getAllCurrencies() throws SQLException {
+    public List<Currency> getAllCurrencies() {
 
-        List<Currency> currencies = new ArrayList<>();
+        EntityManager em = MariaDbJpaConnection.getInstance();
 
-        Connection conn = MariaDbConnection.getConnection();
+        return em.createQuery(
+                "SELECT c FROM Currency c",
+                Currency.class
+        ).getResultList();
+    }
 
-        String sql = "SELECT abbreviation, name, exchange_rate FROM currency";
+    public void persist(Currency currency) {
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+        EntityManager em = MariaDbJpaConnection.getInstance();
 
-            while (rs.next()) {
+        try {
+            em.getTransaction().begin();
 
-                Currency currency = new Currency(
-                        rs.getString("abbreviation"),
-                        rs.getString("name"),
-                        rs.getDouble("exchange_rate")
-                );
+            em.persist(currency);
 
-                currencies.add(currency);
+            em.getTransaction().commit();
+
+        } catch (RuntimeException e) {
+
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
             }
-        }
 
-        return currencies;
+            em.clear();
+
+            throw e;
+        }
     }
 }
