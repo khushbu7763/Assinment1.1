@@ -1,0 +1,11 @@
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('AUD', 'Australian Dollar', 1.49959000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('CAD', 'Canadian Dollar', 1.42448000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('CHF', 'Swiss Franc', 0.83572000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('CNY', 'Chinese Yuan', 6.65419000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('EUR', 'Euro', 0.91266000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('GBP', 'British Pound', 0.76211000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('INR', 'Indian Rupee', 93.00319000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('JPY', 'Japanese Yen', 159.54000000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('NPR', 'Nepalese Rupee', 150.00000000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('SEK', 'Swedish Krona', 10.22816000);
+INSERT INTO currency (abbreviation, name, exchange_rate) VALUES ('USD', 'US Dollar', 1.00000000);

@@ -2,7 +2,9 @@ package controller;
 
 import view.CurrencyModel;
 import entity.Currency;
+import entity.Transaction;
 import dao.CurrencyDao;
+import dao.TransactionDao;
 import jakarta.persistence.PersistenceException;
 
 import java.util.List;
@@ -11,10 +13,12 @@ public class CurrencyController {
 
     private CurrencyModel model;
     private CurrencyDao currencyDao;
+    private TransactionDao transactionDao;
 
     public CurrencyController(CurrencyModel model) {
         this.model = model;
         this.currencyDao = new CurrencyDao();
+        this.transactionDao = new TransactionDao();
 
         loadCurrencies();
     }
@@ -117,6 +121,17 @@ public class CurrencyController {
                         "Amount is too large.");
             }
 
+            // Create currency exchange transaction
+            Transaction transaction = new Transaction(
+                    from,
+                    to,
+                    amount,
+                    result
+            );
+
+            // Save transaction to database
+            transactionDao.persist(transaction);
+
             return result;
 
         } catch (PersistenceException e) {
@@ -124,7 +139,7 @@ public class CurrencyController {
             e.printStackTrace();
 
             throw new IllegalStateException(
-                    "Database connection failed. Please check MariaDB.", e);
+                    "Unable to complete the conversion. Please check MariaDB.", e);
         }
     }
 }
