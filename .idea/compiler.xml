@@ -6,12 +6,14 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="TestingAssignment" />
         <module name="VirtualPet" />
         <module name="Assignment6-4" />
         <module name="VirtualDictionary" />
-        <module name="Assgn6-2cc" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Assgn6-2cc" target="27" />
+      <module name="TestingAssignment" target="27" />
+    </bytecodeTargetLevel>
   </component>
 </project>
